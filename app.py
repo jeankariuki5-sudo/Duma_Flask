@@ -1,13 +1,17 @@
 # import flask
 from flask import *
 import os
+from flask_cors import CORS
 
 # importing pymysql
 import pymysql
 import pymysql.cursors
 
+# CORS stands for cross origin resource sharing
+
 # initialize the flask app
 app = Flask(__name__)
+CORS(app)
 
 
 # configure the location to where your product images will be saved on your application
@@ -24,7 +28,7 @@ def signup():
     email = request.form['email']
     phone = request.form['phone']
     # establishing a connection to our database
-    connection = pymysql.connect (user= 'root', host= 'localhost', password= '', database= 'dumasokogarden')
+    connection = pymysql.connect (user= 'jeankariuki', host= 'mysql-jeankariuki.alwaysdata.net', password= 'modcom1234', database= 'jeankariuki_dumasokogarden')
     # defining the cursor
     cursor = connection.cursor()
     # sql query to insert data into the database
@@ -49,7 +53,7 @@ def signin():
     email = request.form['email']
     password = request.form['password']
     # Establishing connection to the database
-    connection = pymysql.connect(user='root',  host='localhost', password='', database='dumasokogarden')
+    connection = pymysql.connect(user='jeankariuki',  host='mysql-jeankariuki.alwaysdata.net', password='modcom1234', database='jeankariuki_dumasokogarden')
     # Define the cursor
     cursor = connection.cursor(pymysql.cursors.DictCursor)
     # Create the sql query to select user info
@@ -96,7 +100,7 @@ def Addproducts():
         # Print them out to test whether you are receiving the details sent with the request
         
         # establish a connection
-        connection = pymysql.connect(host = 'localhost', user = 'root', password = '', database = 'dumasokogarden')
+        connection = pymysql.connect(host = 'mysql-jeankariuki.alwaysdata.net', user = 'jeankariuki', password = 'modcom1234', database = 'jeankariuki_dumasokogarden')
 
         # Create a cursor to execute the query
         cursor = connection.cursor()
@@ -126,7 +130,7 @@ def Addproducts():
 # define the corresponding web application function
 def get_product_details():
     # Establish a connection to the database
-    connection = pymysql.connect (user='root', host='localhost',password='', database='dumasokogarden')
+    connection = pymysql.connect (user='jeankariuki', host='mysql-jeankariuki.alwaysdata.net',password='modcom1234', database='jeankariuki_dumasokogarden')
     # defining the cursor
     cursor = connection.cursor(pymysql.cursors.DictCursor)
     # Defining the sql query
@@ -207,4 +211,4 @@ def mpesa_payment():
 
 
 # run the app
-app.run(debug=True)
+# app.run(debug=True)
